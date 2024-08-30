@@ -1,5 +1,7 @@
 ![Twistr](https://github.com/user-attachments/assets/9c045a15-be21-4ce6-a23e-3b3ed15003cb)
 
+[Twistr Component Breakdown.pdf](https://github.com/user-attachments/files/16809209/Twistr.Component.Breakdown.pdf)
+
 ## POSTS
 
 ### Get all Posts
