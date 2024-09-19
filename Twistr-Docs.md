@@ -1,18 +1,18 @@
-![Twistr](https://github.com/user-attachments/assets/9c045a15-be21-4ce6-a23e-3b3ed15003cb)
+![dbscreenshot](https://github.com/user-attachments/assets/76695856-ac28-495b-bb65-a0644885a918)
 
 [Twistr Component Breakdown.pdf](https://github.com/user-attachments/files/16809209/Twistr.Component.Breakdown.pdf)
 
-## POSTS
+## PRODUCTS
 
-### Get all Posts
+### Get all Products
 
-Returns all the posts.
+Returns all the products.
 
 * Require Authentication: false
 * Request
   <!--!!START SILENT -->
   * Method: GET
-  * URL: /api/posts
+  * URL: /api/products
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -31,27 +31,69 @@ Returns all the posts.
       "Posts": [
         {
           "id": 1,
-          "userId": 1,
-          "postText": "This is a post"
-          "postImages": [
-             {
-               "url": "imageUrl"
-             }
-          ]
+          "sellerId": 1,
+          "productName": "Vintage Y2K Blouse",
+          "desc": "This vintage top is in near mint condition!",
+          "categoryId": "women-top",
+          "price": "20",
+          "avgRating": 4.5,
+          "previewImage": "image url"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+        }
+      ]
+    }
+    ```
+### Get all Products owned by the Current User
+
+Returns all the products owned (created) by the current user.
+
+* Require Authentication: true
+* Request
+  <!--!!START SILENT -->
+  * Method: GET
+  * URL: /api/spots/current
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+      ```json
+    {
+      "Posts": [
+        {
+          "id": 1,
+          "sellerId": 1,
+          "productName": "Vintage Y2K Blouse",
+          "desc": "This vintage top is in near mint condition!",
+          "categoryId": "women-top",
+          "price": "20",
+          "avgRating": 4.5,
+          "previewImage": "image url"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
         }
       ]
     }
     ```
 
-### Create a Post
+### Create a Product
 
-Creates and returns a new post.
+Creates and returns a new product.
 
 * Require Authentication: true
 * Request
   <!--!!START SILENT -->
   * Method: POST
-  * URL: /api/posts
+  * URL: /api/products
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -64,8 +106,11 @@ Creates and returns a new post.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "postText": "This is a post"
+      "sellerId": 1,
+      "productName": "Vintage Y2K Blouse",
+      "desc": "This vintage top is in near mint condition!",
+      "categoryId": "women-top",
+      "price": "20",
     }
     ```
 
@@ -78,8 +123,11 @@ Creates and returns a new post.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "postText": "This is a post",
+      "sellerId": 1,
+      "productName": "Vintage Y2K Blouse",
+      "desc": "This vintage top is in near mint condition!",
+      "categoryId": "women-top",
+      "price": "20",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -95,21 +143,21 @@ Creates and returns a new post.
     {
       "message": "Bad Request",
       "errors": {
-        "postText": "Post text is required"
+        "productText": "Product text is required"
       }
     }
     ```
 
-### Update a Post
+### Update a Product
 
-Updates and returns an existing post.
+Updates and returns an existing product.
 
 * Require Authentication: true
-* Require proper authorization: Post must belong to the current user
+* Require proper authorization: Product must belong to the current user
 * Request
   <!--!!START SILENT -->
   * Method: PUT
-  * URL: /api/posts/:postId
+  * URL: /api/product/:productId
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -120,11 +168,14 @@ Updates and returns an existing post.
   * Body:
 
     ```json
-    {
+     {
       "id": 1,
-      "userId": 1,
-      "postText": "This is a post"
-    }
+      "sellerId": 1,
+      "productName": "Vintage Y2K Blouse",
+      "desc": "This vintage top is in near mint condition!",
+      "categoryId": "women-top",
+      "price": "20",
+    }    
     ```
 
 * Successful Response
@@ -136,8 +187,11 @@ Updates and returns an existing post.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "postText": "This is a post",
+      "sellerId": 1,
+      "productName": "Vintage Y2K Blouse",
+      "desc": "This vintage top is in near mint condition!",
+      "categoryId": "women-top",
+      "price": "20",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -153,12 +207,12 @@ Updates and returns an existing post.
     {
       "message": "Bad Request",
       "errors": {
-        "postText": "Post text is required"
+        "productText": "Product text is required"
       }
     }
     ```
 
-* Error response: Couldn't find a Post with the specified id
+* Error response: Couldn't find a Product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -166,20 +220,20 @@ Updates and returns an existing post.
 
     ```json
     {
-      "message": "Post couldn't be found"
+      "message": "Product couldn't be found"
     }
     ```
 
-### Delete a Post
+### Delete a Product
 
-Deletes an existing post.
+Deletes an existing product.
 
 * Require Authentication: true
-* Require proper authorization: Post must belong to the current user
+* Require proper authorization: Product must belong to the current user
 * Request
   <!--!!START SILENT -->
   * Method: DELETE
-  * URL: /api/posts/:postId
+  * URL: /api/product/:productId
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -199,7 +253,7 @@ Deletes an existing post.
     }
     ```
 
-* Error response: Couldn't find a Post with the specified id
+* Error response: Couldn't find a Product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -207,21 +261,21 @@ Deletes an existing post.
 
     ```json
     {
-      "message": "Post couldn't be found"
+      "message": "Product couldn't be found"
     }
     ```
 
-## Comments
+## Reviews
 
-### Read all Comments of the Current Post
+### Read all Reviews of the Current Product
 
-Returns all the comments written for the current post.
+Returns all the reviews written for the current product.
 
 * Require Authentication: false
 * Request
   <!--!!START SILENT -->
   * Method: GET
-  * URL: /api/posts/:postId/comments
+  * URL: /api/product/:productId/reviews
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -237,12 +291,13 @@ Returns all the comments written for the current post.
 
     ```json
     {
-      "Comments": [
+      "Reviews": [
         {
           "id": 1,
           "userId": 1,
-          "postId": 1,
-          "comment": "This was an awesome post!",
+          "productId": 1,
+          "comment": "This was an awesome item!",
+          "stars": 5,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
           "User": {
@@ -253,7 +308,7 @@ Returns all the comments written for the current post.
       ]
     }
     ```
-* Error response: Couldn't find a Post with the specified id
+* Error response: Couldn't find a Product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -261,18 +316,18 @@ Returns all the comments written for the current post.
 
     ```json
     {
-      "message": "Post couldn't be found"
+      "message": "Product couldn't be found"
     }
     ```
-### Create a Comment for a Post based on the Post's id
+### Create a Review for a Product based on the Product's id
 
-Create and return a new comment for a post specified by id.
+Create and return a new review for a product specified by id.
 
 * Require Authentication: true
 * Request
   <!--!!START SILENT -->
   * Method: POST
-  * URL: /api/posts/:postId/comments
+  * URL: /api/product/:productId/reviews
   <!--!!END -->
   <!--!!ADD -->
   <!-- * Method: ? -->
@@ -284,7 +339,7 @@ Create and return a new comment for a post specified by id.
 
     ```json
     {
-      "comment": "This was an awesome post!",
+      "review": "This was an awesome item!",
     }
     ```
 
@@ -298,8 +353,9 @@ Create and return a new comment for a post specified by id.
     {
       "id": 1,
       "userId": 1,
-      "postId": 1,
-      "comment": "This was an awesome post!",
+      "productId": 1,
+      "comment": "This was an awesome item!",
+      "stars": 5,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -315,7 +371,8 @@ Create and return a new comment for a post specified by id.
     {
       "message": "Bad Request",
       "errors": {
-        "comment": "Comment text is required",
+        "review": "Review text is required",
+        "stars": "Star rating is required",
       }
     }
     ```
